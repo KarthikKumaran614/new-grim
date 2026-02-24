@@ -252,9 +252,7 @@ const useConfiguratorStore = create((set, get) => ({
         textureUrl: activeLayer.textureUrl,
         baseColor: activeLayer.baseColor,
         textureTransform: { ...activeLayer.textureTransform },
-        // Fix: Do NOT use activeLayer.boundingBox as it might be stale due to race conditions.
-        // Instead, set to null to force KeyboardModel to calculate it fresh from keyGroup.
-        boundingBox: null,
+        boundingBox: activeLayer.boundingBox, // Save bounding box for consistent texture mapping
         // Store the group of keys this belongs to for unified texture mapping
         keyGroup: selectedKeysList
       }
@@ -285,9 +283,7 @@ const useConfiguratorStore = create((set, get) => ({
     })
     return {
       keyCustomizations: newCustomizations,
-      selectedKeys: [],
-      selectionLocked: false, // Fix: Unlock selection so user can select again
-      selectionMode: false    // Fix: Reset mode
+      selectedKeys: []
     }
   }),
 
@@ -427,35 +423,6 @@ const useConfiguratorStore = create((set, get) => ({
   setLoadedDesign: (designId, meta) => set({
     loadedDesignId: designId,
     loadedDesignMeta: meta
-  }),
-  // Reset store to initial state
-  reset: () => set({
-    layers: [
-      {
-        id: 'layer-1',
-        name: 'Set 1',
-        selectedKeys: [],
-        texture: null,
-        textureUrl: null,
-        baseColor: '#ffffff',
-        textureTransform: {
-          zoom: 1,
-          positionX: 0,
-          positionY: 0,
-          rotation: 0
-        },
-        boundingBox: null,
-        visible: true
-      }
-    ],
-    activeLayerId: 'layer-1',
-    selectedKeys: [],
-    selectionLocked: false,
-    selectionMode: false,
-    keyCustomizations: {},
-    copiedStyle: null,
-    loadedDesignId: null,
-    loadedDesignMeta: null
   })
 }))
 

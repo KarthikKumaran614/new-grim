@@ -7,18 +7,33 @@
 @layer base {
   body {
     @apply text-white font-body;
-    background: linear-gradient(-45deg, #0a0a0a, #1a0a1f, #0a1a2f, #0f1419);
+    background: linear-gradient(-45deg, #05000a, #1a0225, #000000, #2d004a);
     background-size: 400% 400%;
     animation: gradientShift 15s ease infinite;
   }
-  
+
+  @media (hover: hover) and (pointer: fine) {
+
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    [role="button"] {
+      cursor: none !important;
+    }
+  }
+
   @keyframes gradientShift {
     0% {
       background-position: 0% 50%;
     }
+
     50% {
       background-position: 100% 50%;
     }
+
     100% {
       background-position: 0% 50%;
     }
@@ -28,51 +43,55 @@
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5),
-                 0 0 20px rgba(0, 255, 204, 0.3);
+    text-shadow: 0 0 10px rgba(191, 0, 255, 0.5),
+      0 0 20px rgba(191, 0, 255, 0.3);
   }
-  
+
   .glass {
-    background: rgba(10, 10, 10, 0.85);
+    background: rgba(5, 0, 10, 0.85);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(0, 255, 204, 0.2);
+    border: 1px solid rgba(191, 0, 255, 0.2);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
   }
-  
+
   /* Custom slider styles */
   .slider {
     -webkit-appearance: none;
     appearance: none;
   }
-  
+
   .slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #00ffcc, #3b82f6);
+    background: linear-gradient(135deg, #bf00ff, #9333ea);
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    box-shadow: 0 0 10px rgba(191, 0, 255, 0.5);
   }
-  
+
   .slider::-moz-range-thumb {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #00ffcc, #3b82f6);
+    background: linear-gradient(135deg, #bf00ff, #9333ea);
     cursor: pointer;
     border: none;
-    box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    box-shadow: 0 0 10px rgba(191, 0, 255, 0.5);
   }
-  
+
   .slider::-webkit-slider-track {
     background: #1a1a1a;
     border-radius: 4px;
   }
-  
+
   .slider::-moz-range-track {
     background: #1a1a1a;
     border-radius: 4px;
+  }
+
+  .will-change-transform {
+    will-change: transform;
   }
 }

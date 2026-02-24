@@ -1,7 +1,6 @@
 import { useRef, useEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { useThree } from '@react-three/fiber'
-import { useControls } from 'leva'
 import { Model as KeyboardGLTF } from './Keyboard'
 import useConfiguratorStore from '../../store/configuratorStore'
 import {
@@ -14,22 +13,10 @@ export default function KeyboardModel() {
   const groupRef = useRef()
   const { camera, raycaster, pointer, gl } = useThree()
 
-  const { posX, posY, posZ, rotX, rotY, rotZ, kbScale } = useControls('Keyboard', {
-    posX:    { value: 0,      min: -5,    max: 5,    step: 0.001 },
-    posY:    { value: 0.61,   min: -5,    max: 5,    step: 0.001 },
-    posZ:    { value: -2.5,   min: -5,    max: 5,    step: 0.001 },
-    rotX:    { value: 0.30,   min: -1.57, max: 1.57, step: 0.001 },
-    rotY:    { value: 0.01,   min: -1.57, max: 1.57, step: 0.001 },
-    rotZ:    { value: 0,      min: -1.57, max: 1.57, step: 0.001 },
-    kbScale: { value: 30.5,   min: 1,     max: 50,   step: 0.1   },
-  })
-
-
   // Store for material references and textures
   const materialsRef = useRef(new Map())
   const texturesRef = useRef(new Map())
   const originalMaterialsRef = useRef(new Map()) // Store original materials from GLTF
-  const boundingBoxCache = useRef(new WeakMap()) // Cache for calculated bounding boxes
 
   // Get state from store
   const selectedKeys = useConfiguratorStore((state) => state.selectedKeys)
@@ -161,18 +148,11 @@ export default function KeyboardModel() {
           baseColor = customization.baseColor || '#ffffff'
           transforms = customization.textureTransform || transforms
 
-          // Use saved bounding box if available, otherwise calculate from keyGroup with caching
+          // Use saved bounding box if available, otherwise calculate from keyGroup
           if (customization.boundingBox) {
             boundsToUse = customization.boundingBox
           } else if (customization.keyGroup && customization.keyGroup.length > 0) {
-            // Check cache first to avoid expensive recalculation every frame
-            const groupRef = customization.keyGroup
-            if (boundingBoxCache.current.has(groupRef)) {
-              boundsToUse = boundingBoxCache.current.get(groupRef)
-            } else {
-              boundsToUse = calculateKeysBoundingBox(groupRef.current, customization.keyGroup)
-              boundingBoxCache.current.set(groupRef, boundsToUse)
-            }
+            boundsToUse = calculateKeysBoundingBox(groupRef.current, customization.keyGroup)
           }
 
           // Load texture if exists
@@ -304,9 +284,9 @@ export default function KeyboardModel() {
   return (
     <group
       ref={groupRef}
-      scale={kbScale}
-      position={[posX, posZ, posY]}
-      rotation={[rotX, rotY, rotZ]}
+      scale={12}
+      position={[0, 0, 0]}
+      rotation={[-0.3, 0, 0]}
     >
       <KeyboardGLTF />
     </group>
